@@ -19,7 +19,7 @@
     <title>Operator · You run the agents</title>
     <meta
       name="description"
-      content="A macOS app for Claude Code. Decide what the agents do, then tune each lane's model and effort so the plan runs close to its limit and never past it. A living tool, MIT."
+      content="A macOS app for Claude Code. Give each agent a role, route work between lanes and sessions, and read what comes back. Then tune each lane's model and effort to stay under the plan limit. A living tool, MIT."
     />
     <meta name="author" content="juanmnl" />
     <link rel="canonical" href="https://juanmnl.com/operator-app/" />
@@ -30,14 +30,14 @@
     <meta property="og:title" content="Operator · You run the agents" />
     <meta
       property="og:description"
-      content="A macOS app for Claude Code. Decide what the agents do, tune model and effort per lane, stay under the limit. A living tool, MIT."
+      content="A macOS app for Claude Code. Role-defined agents, routed work, reports that come back. Tune model and effort per lane. A living tool, MIT."
     />
     <meta property="og:image" content="https://juanmnl.com/operator-app/icon-source.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Operator · You run the agents" />
     <meta
       name="twitter:description"
-      content="A macOS app for Claude Code. Decide what the agents do, tune model and effort per lane, stay under the limit. A living tool, MIT."
+      content="A macOS app for Claude Code. Role-defined agents, routed work, reports that come back. Tune model and effort per lane. A living tool, MIT."
     />
     <meta name="twitter:image" content="https://juanmnl.com/operator-app/icon-source.png" />
 
@@ -69,7 +69,7 @@
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "A macOS app for Claude Code. Decide what the agents do, then tune each lane's model and effort so the plan runs close to its limit and never past it. A living tool, MIT.",
+        "description": "A macOS app for Claude Code. Give each agent a role, route work between lanes and sessions, and read what comes back. Then tune each lane's model and effort to stay under the plan limit. A living tool, MIT.",
         "author": { "@type": "Person", "name": "juanmnl" }
       }
     </script>
@@ -114,8 +114,9 @@
           <p class="eyebrow">Operator · a macOS app for Claude Code</p>
           <h1>You run the&nbsp;agents.</h1>
           <p class="standfirst">
-            Work a project by deciding what its agents do. Tune each lane's model and effort so
-            the plan runs close to its limit and never&nbsp;past&nbsp;it.
+            Give each agent a role, route work between lanes, and read what comes back. Then
+            tune each lane's model and effort so the plan runs close to its limit and
+            never&nbsp;past&nbsp;it.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/juanmnl/operator/releases" target="_blank" rel="noreferrer noopener">
@@ -141,17 +142,15 @@
         </div>
       </div>
 
-      <!-- ══ PROJECTS ══════════════════════════════════════════════════ -->
-      <!-- ══ ORCHESTRATING ═══════════════════════════════════════════ -->
       <section id="orchestrating">
-        <h2>Orchestrating<i class="sec-n">01 – 03</i></h2>
+        <h2>Orchestrating<i class="sec-n">01 – 05</i></h2>
         <div class="cells">
-          <!-- 01 · team + board -->
+          <!-- 01 · roles -->
           <div class="opt c12 flush" data-n="01">
             <div class="opt-head">
               <span class="tag">01</span>
-              <p class="opt-name">Staff the project once, then work the board</p>
-              <span class="verdict">project home</span>
+              <p class="opt-name">Give each lane a role</p>
+              <span class="verdict">charter · model · effort</span>
             </div>
             <div class="opt-body wide">
               <div class="stage">
@@ -165,103 +164,145 @@
 
                     <div class="lanes">
                       <div class="lane running">
-                        <span class="lane-name">orchestrator</span>
-                        <span class="badge b-fable">fable</span>
+                        <span class="lane-name">operator</span>
+                        <span class="badge b-fable">fable</span><span class="agt-effort">medium</span>
                         <span class="lane-phase">running</span>
                       </div>
                       <div class="lane busy">
                         <span class="lane-name">code</span>
-                        <span class="badge b-opus">opus</span>
+                        <span class="badge b-opus">opus</span><span class="agt-effort">high</span>
                         <span class="lane-phase">running</span>
                       </div>
                       <div class="lane waiting">
                         <span class="lane-name">design</span>
-                        <span class="badge b-sonnet">sonnet</span>
+                        <span class="badge b-opus">opus</span><span class="agt-effort">medium</span>
                         <span class="lane-phase">your turn</span>
                       </div>
-                      <div class="band">Ready · <b data-ready>3</b><span class="rule"></span></div>
+                      <div class="band">Ready · <b data-ready>4</b><span class="rule"></span></div>
                       <div class="lane">
                         <span class="lane-name">research</span>
-                        <span class="badge b-sonnet">sonnet</span>
+                        <span class="badge b-sonnet">sonnet</span><span class="agt-effort">high</span>
                         <span class="lane-phase">idle</span>
                       </div>
                       <div class="lane">
                         <span class="lane-name">review</span>
-                        <span class="badge b-opus">opus</span>
+                        <span class="badge b-opus">opus</span><span class="agt-effort">high</span>
                         <span class="lane-phase">idle</span>
                       </div>
                       <div class="lane">
                         <span class="lane-name">qa</span>
-                        <span class="badge b-haiku">haiku</span>
+                        <span class="badge b-sonnet">sonnet</span><span class="agt-effort">high</span>
+                        <span class="lane-phase">idle</span>
+                      </div>
+                      <div class="lane">
+                        <span class="lane-name">infra</span>
+                        <span class="badge b-opus">opus</span><span class="agt-effort">high</span>
                         <span class="lane-phase">idle</span>
                       </div>
                     </div>
 
                     <div class="panel-foot">
-                      <span class="foot-note">The coordinator carries the only filled badge.</span>
+                      <span class="foot-note">The seven stock roles, each editable per project.</span>
                     </div>
                   </figure>
 
-                  <figure class="panel panel-board">
+                  <figure class="panel panel-role">
                     <figcaption class="panel-bar">
                       <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span class="panel-name">board · operator</span>
-                      <span class="panel-flag">project home</span>
+                      <span class="panel-name">lane · <span class="laneink" style="--lane: var(--l-review)">Review</span></span>
+                      <span class="panel-flag">role id · review</span>
                     </figcaption>
 
-                    <div class="board">
-                      <div class="bcol">
-                        <div class="bhead">Backlog · 1</div>
-                        <div class="bcard">
-                          <span class="bt">Write release notes for 0.18</span>
-                          <span class="bmeta">unassigned</span>
-                        </div>
-                      </div>
-                      <div class="bcol">
-                        <div class="bhead">Running · 1</div>
-                        <div class="bcard run">
-                          <span class="bt">Refactor the auth module</span>
-                          <span class="bmeta"><span class="task-lane">code</span><span data-bstat>running</span></span>
-                        </div>
-                      </div>
-                      <div class="bcol">
-                        <div class="bhead">Waiting · 1</div>
-                        <div class="bcard wait">
-                          <span class="bt">Implement the reply sentinel</span>
-                          <span class="bmeta">held · needs you</span>
-                        </div>
-                      </div>
-                      <div class="bcol">
-                        <div class="bhead">Done · 2</div>
-                        <div class="bcard done">
-                          <span class="bt">Fix the tray icon in dark mode</span>
-                          <span class="bmeta"><span class="task-lane">design</span><span class="stat-add">+14</span> <span class="stat-del">−3</span> · <span data-bcheck>pass</span></span>
-                        </div>
-                        <div class="bcard abn">
-                          <span class="bt">Port the theme system</span>
-                          <span class="bmeta">abandoned</span>
-                        </div>
+                    <div class="rolecard">
+                      <dl class="rc-grid">
+                        <dt>Model</dt><dd><span class="badge b-opus">opus</span></dd>
+                        <dt>Effort</dt><dd>high</dd>
+                        <dt>Permissions</dt><dd>default</dd>
+                        <dt>Checkout</dt><dd>main checkout, no worktree</dd>
+                        <dt>Dispatches</dt><dd class="rc-held">held for your approval</dd>
+                      </dl>
+                      <div class="rc-charter">
+                        <span class="rc-lab">Charter</span>
+                        <p class="ctext">
+                          You run in the main checkout and cannot see a lane's worktree, so review the
+                          branch, commit or diff your brief names. […] Do not dispatch implementation
+                          tasks; a dispatch from a non-coordinator lane is held for the user to approve,
+                          so it will not run on its&nbsp;own.
+                        </p>
                       </div>
                     </div>
 
                     <div class="panel-foot">
-                      <span class="foot-note">The card is the task. The agent is a chip on it.</span>
+                      <span class="foot-note">Charter text is advisory. Authority goes by role id.</span>
                     </div>
                   </figure>
                 </div>
               </div>
               <div class="notes">
                 <p>
-                  Each lane pins a model, an effort level, and permissions, so a correctly configured session is one click. The card is the task, the agent is a chip on it, and <strong>Waiting</strong> is the column that needs you. Finishing runs the project's check command, so done can read done and green. A task whose lane vanished reads <strong>abandoned</strong>: nobody saw the work finish.
+                  A lane is a role: a charter, a model, an effort level and permissions, set once per project. The stock roles are Operator, Research, Code, Review, Design, QA and Infra. Charter text is advice and models route around it, so authority goes by role id. Only the coordinator, the <strong>Operator</strong> lane, commissions work. A dispatch from any other lane is held until you approve&nbsp;it.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- 02 · comms log -->
-          <div class="opt c7 bleed-l" data-n="02">
+          <!-- 02 · routing -->
+          <div class="opt c5 bleed-l" data-n="02">
             <div class="opt-head">
               <span class="tag">02</span>
+              <p class="opt-name">Route a task to a lane</p>
+              <span class="verdict">dispatch</span>
+            </div>
+            <div class="opt-body">
+              <div class="stage">
+                <figure class="panel panel-route">
+                  <figcaption class="panel-bar">
+                    <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="panel-name">dispatch · operator → code</span>
+                    <span class="panel-flag" data-rflag>send</span>
+                  </figcaption>
+
+                  <div class="wire">
+                    <div class="wcall"><span class="wk">mcp__operator__dispatch</span>(lane: <span class="ws">"code"</span>, task: <span class="ws">"Fix the tray icon in dark&nbsp;mode."</span>)</div>
+
+                    <div class="wans on" data-ans="send">
+                      <span class="cchip ok">live lane</span>
+<pre>{ "outcome": "send",
+  "to": "uds:/tmp/cc-socks/48213.sock",
+  "text": "… Fix the tray icon in dark mode." }</pre>
+                      <span class="wnext">The coordinator then calls SendMessage(to,&nbsp;text).</span>
+                    </div>
+
+                    <div class="wans" data-ans="launching">
+                      <span class="cchip ok">no live lane</span>
+<pre>{ "outcome": "launching",
+  "reason": "code is not running; Operator is launching it with this task as its opening brief" }</pre>
+                    </div>
+
+                    <div class="wans" data-ans="refused">
+                      <span class="cchip wait">released, mid-turn</span>
+<pre>{ "outcome": "refused",
+  "reason": "Code released its worktree and is still finishing its turn. Nothing was sent. Operator will message you once when it is idle, then dispatch again." }</pre>
+                    </div>
+                  </div>
+
+                  <div class="panel-foot">
+                    <span class="foot-note">The call routes. It does not deliver.</span>
+                  </div>
+                </figure>
+              </div>
+              <div class="notes">
+                <p>
+                  The coordinator calls <code>mcp__operator__dispatch(lane, task)</code>. Operator resolves the lane, applies the brakes, and answers one of three ways. On <strong>send</strong> the coordinator calls SendMessage with the returned address and text. On <strong>launching</strong> Operator starts the lane with the task as its opening brief. On <strong>refused</strong> nothing was sent and the reason says why. A lane that called <code>worktree_done</code> is retired and a fresh one launches in a new worktree. If it is still mid-turn, the dispatch is refused and the coordinator is messaged once the lane is&nbsp;idle.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 · comms log -->
+          <div class="opt c7 bleed-r" data-n="03">
+            <div class="opt-head">
+              <span class="tag">03</span>
               <p class="opt-name">Hand work between agents, on the record</p>
               <span class="verdict">the comms log</span>
             </div>
@@ -328,46 +369,162 @@
             </div>
           </div>
 
-          <!-- 03 · worktrees + fan-out -->
-          <div class="opt c5 bleed-r" data-n="03">
+          <!-- 04 · results come back -->
+          <div class="opt c8 bleed-l" data-n="04">
             <div class="opt-head">
-              <span class="tag">03</span>
-              <p class="opt-name">Run agents in parallel without collisions</p>
-              <span class="verdict">one worktree per task</span>
+              <span class="tag">04</span>
+              <p class="opt-name">Get results back as reports</p>
+              <span class="verdict">report · task status</span>
             </div>
-            <div class="opt-body wide">
+            <div class="opt-body">
               <div class="stage">
-                <div class="stage-pair">
-                  <figure class="panel panel-trees">
+                <div class="stage-stack">
+                  <figure class="panel panel-report">
                     <figcaption class="panel-bar">
                       <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span class="panel-name">worktrees</span>
-                      <span class="panel-flag">3 active</span>
+                      <span class="panel-name">reports · operator</span>
+                      <span class="panel-flag">2 reported · 1 silent</span>
                     </figcaption>
 
-                    <div class="trees">
-                      <div class="wt wt-active">
-                        <span class="wt-g">◆</span><span class="wt-branch">auth-refactor</span>
-                        <span class="badge b-opus">opus</span>
-                        <span class="wt-stat">running</span>
-                        <span class="wt-diff"><span class="stat-add">+142</span> <span class="stat-del">−38</span></span>
+                    <div class="feed">
+                      <div class="dmsg">
+                        <div class="chdr">
+                          <span class="who laneink" style="--lane: var(--l-design)">Design</span>
+                          <span class="arrow">→ Operator</span><span class="cts">19:31</span>
+                          <span class="cchip ok">report · task done</span>
+                        </div>
+                        <div class="ctext">Tray icon fixed in dark mode. Checked light and dark, menu bar and&nbsp;Dock.</div>
+                        <div class="cart"><span class="cart-k">artifacts</span><span>tray-RESULT.md</span><span class="cart-m">as content · 38 lines</span></div>
                       </div>
-                      <div class="wt">
-                        <span class="wt-g">◇</span><span class="wt-branch">docs-pass</span>
-                        <span class="badge b-haiku">haiku</span>
-                        <span class="wt-stat">ready</span>
-                        <span class="wt-diff"><span class="stat-add">+9</span> <span class="stat-del">−2</span></span>
+
+                      <div class="dmsg">
+                        <div class="chdr">
+                          <span class="who laneink" style="--lane: var(--l-code)">Code</span>
+                          <span class="arrow">→ Operator</span><span class="cts">19:40</span>
+                          <span class="cchip wait">report · task blocked</span>
+                        </div>
+                        <div class="ctext">The auth refactor needs a decision on token storage before it can&nbsp;continue.</div>
                       </div>
-                      <div class="wt wt-done">
-                        <span class="wt-g">◇</span><span class="wt-branch">flaky-tests</span>
-                        <span class="badge b-sonnet">sonnet</span>
-                        <span class="wt-stat">merged</span>
-                        <span class="wt-diff wt-muted">→ main</span>
+
+                      <div class="dmsg">
+                        <div class="chdr">
+                          <span class="who laneink" style="--lane: var(--l-infra)">Infra</span>
+                          <span class="cts">20:12</span>
+                          <span class="cchip dead">no report · closed by the backstop</span>
+                        </div>
+                        <div class="ctext">Went quiet without reporting. Its task reads&nbsp;abandoned.</div>
+                      </div>
+                    </div>
+                  </figure>
+
+                  <figure class="panel panel-board">
+                    <figcaption class="panel-bar">
+                      <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="panel-name">board · operator</span>
+                      <span class="panel-flag">project home</span>
+                    </figcaption>
+
+                    <div class="board">
+                      <div class="bcol">
+                        <div class="bhead">Backlog · 1</div>
+                        <div class="bcard">
+                          <span class="bt">Write release notes for 0.18</span>
+                          <span class="bmeta">unassigned</span>
+                        </div>
+                      </div>
+                      <div class="bcol">
+                        <div class="bhead">Running · 1</div>
+                        <div class="bcard run">
+                          <span class="bt">Refactor the auth module</span>
+                          <span class="bmeta"><span class="task-lane">code</span><span data-bstat>running</span></span>
+                        </div>
+                      </div>
+                      <div class="bcol">
+                        <div class="bhead">Waiting · 1</div>
+                        <div class="bcard wait">
+                          <span class="bt">Implement the reply sentinel</span>
+                          <span class="bmeta">held · needs you</span>
+                        </div>
+                      </div>
+                      <div class="bcol">
+                        <div class="bhead">Done · 2</div>
+                        <div class="bcard done">
+                          <span class="bt">Fix the tray icon in dark mode</span>
+                          <span class="bmeta"><span class="task-lane">design</span><span class="stat-add">+14</span> <span class="stat-del">−3</span> · <span data-bcheck>pass</span></span>
+                        </div>
+                        <div class="bcard abn">
+                          <span class="bt">Move CI to the new runners</span>
+                          <span class="bmeta"><span class="task-lane">infra</span>abandoned</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="land">
+                      <span class="task-lane">design</span>
+                      <span class="land-b">operator/tray-dark</span>
+                      <span><span class="stat-add">+14</span> <span class="stat-del">−3</span></span>
+                      <span class="cchip ok">check pass</span>
+                      <span class="land-acts"><span class="cbtn pri">Commit</span><span class="cbtn">Merge</span><span class="cbtn">Discard</span></span>
+                    </div>
+
+                    <div class="panel-foot">
+                      <span class="foot-note">The card is the task. The agent is a chip on it.</span>
+                    </div>
+                  </figure>
+                </div>
+              </div>
+              <div class="notes">
+                <p>
+                  A lane hands its result back with <code>mcp__operator__report</code>: a summary, the task id, and the result as content, never a path, because a file in one worktree is unreadable from every other. It closes the task with <code>mcp__operator__task_status</code>, done or blocked. A lane that never reports is not counted as finished: a backstop closes it and its task reads <strong>abandoned</strong>. Finishing runs the project's check command and the card carries pass or fail. You read the diff in place, then commit, merge or&nbsp;discard.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 · sessions -->
+          <div class="opt c4 bleed-r" data-n="05">
+            <div class="opt-head">
+              <span class="tag">05</span>
+              <p class="opt-name">Address a lane by its session name</p>
+              <span class="verdict">one bus, every project</span>
+            </div>
+            <div class="opt-body">
+              <div class="stage">
+                <div class="stage-stack">
+                  <figure class="panel panel-bus">
+                    <figcaption class="panel-bar">
+                      <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="panel-name">session bus</span>
+                      <span class="panel-flag">3 addressable</span>
+                    </figcaption>
+
+                    <div class="sessions">
+                      <div class="band">operator-landing-151b<span class="rule"></span></div>
+                      <div class="sess running">
+                        <span class="sess-name">operator-landing-151b--operator</span>
+                        <span class="sess-phase">running</span>
+                      </div>
+                      <div class="sess running">
+                        <span class="sess-name">operator-landing-151b--code</span>
+                        <span class="sess-phase">running</span>
+                      </div>
+                      <div class="sess">
+                        <span class="sess-name">operator-landing-151b--design</span>
+                        <span class="sess-phase">idle</span>
+                      </div>
+                      <div class="band">Other projects<span class="rule"></span></div>
+                      <div class="sess other">
+                        <span class="sess-name">mantel-7c2e--code</span>
+                        <span class="sess-phase">not addressable</span>
+                      </div>
+                      <div class="sess other">
+                        <span class="sess-name">operator-3f1a--design</span>
+                        <span class="sess-phase">not addressable</span>
                       </div>
                     </div>
 
                     <div class="panel-foot">
-                      <span class="foot-note">Branches never collide with main.</span>
+                      <span class="foot-note">The slug must be equal. A shared prefix does not&nbsp;route.</span>
                     </div>
                   </figure>
 
@@ -413,7 +570,7 @@
               </div>
               <div class="notes">
                 <p>
-                  One git worktree per task, so parallel agents never share a checkout and nothing touches your working tree until you say so. Fan-out sends the same prompt to N of them at once; you read the diffs side by side and keep one.
+                  Every lane runs as a named session on Claude Code's session bus: <code>&lt;project-slug&gt;--&lt;role&gt;</code>. Every project on the machine shares that bus, so routing requires the part before the first <code>--</code> to equal the project's slug and the tab's working directory to be inside the project. Lanes that write get their own git worktree, so parallel lanes never share a checkout. Fan-out sends one prompt to N worktrees at&nbsp;once.
                 </p>
               </div>
             </div>
@@ -421,14 +578,14 @@
         </div>
       </section>
 
-      <!-- ══ SPENDING TOKENS ═════════════════════════════════════════ -->
+      <!-- ══ TUNING ══════════════════════════════════════════════════ -->
       <section id="tokens">
-        <h2>Tuning<i class="sec-n">04 – 06</i></h2>
+        <h2>Tuning<i class="sec-n">06 – 07</i></h2>
         <div class="cells">
-          <!-- 04 · agent library, model + effort -->
-          <div class="opt c4 bleed-l" data-n="04">
+          <!-- 06 · agent library, model + effort -->
+          <div class="opt c7 bleed-l" data-n="06">
             <div class="opt-head">
-              <span class="tag">04</span>
+              <span class="tag">06</span>
               <p class="opt-name">Set the model and the effort per agent</p>
               <span class="verdict">your .claude/agents</span>
             </div>
@@ -480,10 +637,10 @@
             </div>
           </div>
 
-          <!-- 05 · the plan meter -->
-          <div class="opt c3" data-n="05">
+          <!-- 07 · the plan meter -->
+          <div class="opt c5 bleed-r" data-n="07">
             <div class="opt-head">
-              <span class="tag">05</span>
+              <span class="tag">07</span>
               <p class="opt-name">Run close to the limit, never past it</p>
               <span class="verdict">the reading</span>
             </div>
@@ -533,48 +690,6 @@
               </div>
             </div>
           </div>
-
-          <!-- 06 · review -->
-          <div class="opt c5 bleed-r" data-n="06">
-            <div class="opt-head">
-              <span class="tag">06</span>
-              <p class="opt-name">Review the diff and land it in place</p>
-              <span class="verdict">local only</span>
-            </div>
-            <div class="opt-body">
-              <div class="stage">
-                <figure class="panel panel-diff">
-                                    <figcaption class="panel-bar">
-                                      <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-                                      <span class="panel-name">review · auth/session.ts</span>
-                                      <span class="panel-stat"><span class="stat-add">+3</span> <span class="stat-del">−1</span></span>
-                                    </figcaption>
-
-                                    <div class="diff">
-                                      <div class="dhunk">@@ -18,7 +18,9 @@ export async function refresh(token)</div>
-                                      <div class="dline"><span class="dsign"> </span><span class="dcode">  export async function refresh(token: string) {</span></div>
-                                      <div class="dline del"><span class="dsign">-</span><span class="dcode">    const res = await fetch('/api/refresh')</span></div>
-                                      <div class="dline add"><span class="dsign">+</span><span class="dcode">    const res = await fetch('/api/refresh', {</span></div>
-                                      <div class="dline add"><span class="dsign">+</span><span class="dcode">      headers: { authorization: `Bearer ${token}` },</span></div>
-                                      <div class="dline add"><span class="dsign">+</span><span class="dcode">    })</span></div>
-                                      <div class="dline"><span class="dsign"> </span><span class="dcode">    if (!res.ok) throw new AuthError(res.status)</span></div>
-                                      <div class="dline"><span class="dsign"> </span><span class="dcode">    return res.json()</span></div>
-                                      <div class="dline"><span class="dsign"> </span><span class="dcode">  }</span></div>
-                                    </div>
-
-                                    <div class="panel-foot">
-                                      <span><b>2</b> of <b>5</b> files reviewed</span>
-                                      <span class="foot-right">commit, merge, or discard</span>
-                                    </div>
-                                  </figure>
-              </div>
-              <div class="notes">
-                <p>
-                  What the tokens bought comes back as a diff you read in place, then commit, merge, or discard without leaving the window.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -600,12 +715,28 @@
               <td>Passed as <code>--effort</code> at launch, all five levels. settings.json keeps four and drops the fifth without a word, so Operator never writes it there.</td>
             </tr>
             <tr>
+              <td>Start a lane from a dispatch</td><td><span class="can">does</span></td>
+              <td>If the role has no live lane, Operator launches it with the task as its opening brief. A preset role that is not on the roster yet is added first.</td>
+            </tr>
+            <tr>
               <td>Push a message into a busy lane</td><td><span class="cant">leaves alone</span></td>
               <td>One submit queue per terminal. A mid-turn message rides the lane's own queue and is read at the turn boundary.</td>
             </tr>
             <tr>
               <td>Let two agents talk forever</td><td><span class="cant">leaves alone</span></td>
               <td>A reply chain with no human in it hits a hop limit, and a pair sending too fast is suspended.</td>
+            </tr>
+            <tr>
+              <td>Retry a reply that did not land</td><td><span class="cant">leaves alone</span></td>
+              <td>A reply is one <code>OPERATOR-REPLY [lane]</code> line. It is dropped if the lane is not running and it is never retried. The comms log shows which.</td>
+            </tr>
+            <tr>
+              <td>Let a non-coordinator lane commission work unsupervised</td><td><span class="cant">leaves alone</span></td>
+              <td>Its dispatch is held in the comms log until you approve or decline it. Only the Operator lane dispatches directly.</td>
+            </tr>
+            <tr>
+              <td>Deliver across projects by name prefix</td><td><span class="cant">leaves alone</span></td>
+              <td>Every project's sessions share one bus. A message routes only when the slug before the first <code>--</code> equals the project's and the tab runs inside the project.</td>
             </tr>
             <tr>
               <td>Host the model, or send anything to a server</td><td><span class="cant">leaves alone</span></td>
@@ -626,10 +757,11 @@
         <div class="sec-body">
         <div class="prose">
           <p>
-            I use Operator to work on projects. I decide what the agents do, hand work between
-            them, and read the diff before it lands. Most of all I tune the model and the effort
-            of every lane so the plan runs close to its limits without reaching them: cheap models
-            where the work is mechanical, high effort only where it pays.
+            I use Operator to work on projects with several agents at once. I decide what each
+            role does, route work between lanes, and read what comes back before it lands. Then I
+            tune the model and the effort of every lane so the plan runs close to its limits
+            without reaching them: cheap models where the work is mechanical, high effort only
+            where it&nbsp;pays.
           </p>
           <p>
             It is a living tool, not a product. It changes whenever the way I work changes: no

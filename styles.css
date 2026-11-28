@@ -453,10 +453,10 @@ a { color: inherit; }
 
 .opt.bleed-l .stage { margin-left: calc(-1 * var(--bleed)); }
 .opt.bleed-r .stage { margin-right: calc(-1 * var(--bleed)); }
-.opt.bleed-l .stage > .panel, .opt.bleed-l .stage-pair > .panel:first-child {
+.opt.bleed-l .stage > .panel, .opt.bleed-l .stage-pair > .panel:first-child, .opt.bleed-l .stage-stack > .panel {
   border-top-left-radius: 0; border-bottom-left-radius: 0;
 }
-.opt.bleed-r .stage > .panel, .opt.bleed-r .stage-pair > .panel:last-child {
+.opt.bleed-r .stage > .panel, .opt.bleed-r .stage-pair > .panel:last-child, .opt.bleed-r .stage-stack > .panel {
   border-top-right-radius: 0; border-bottom-right-radius: 0;
 }
 /* stacked and single-column layouts have no outside to bleed into */
@@ -476,7 +476,9 @@ a { color: inherit; }
    it stacks, which is what makes those tiles tall and the mosaic irregular */
 .opt.c4 .stage-pair, .opt.c5 .stage-pair, .opt.c6 .stage-pair { grid-template-columns: 1fr; }
 /* the specimen is the object now, so it gets the elevation the box used to imply */
-.stage > .panel, .stage-pair > .panel { box-shadow: var(--lift); }
+.stage > .panel, .stage-pair > .panel, .stage-stack > .panel { box-shadow: var(--lift); }
+/* two specimens one above the other, in a tile too narrow or too full to pair them */
+.stage-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; width: 100%; align-content: start; }
 .stage-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; width: 100%; }
 @media (max-width: 820px) { .stage-pair { grid-template-columns: 1fr; } }
 
@@ -564,7 +566,7 @@ a { color: inherit; }
 }
 .panel-bar, .panel-foot { flex: none; }
 .tree, .diff, .term, .convo, .plan, .trees, .sessions, .lanes, .tasks, .agents, .cost-body,
-.gal-body, .shell, .feed, .tx { flex: 1 1 auto; }
+.gal-body, .shell, .feed, .tx, .wire, .rolecard { flex: 1 1 auto; }
 .panel:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
 /* scroll reveal — JS-gated so the no-JS page stays fully visible */
 html.js .stage .panel { opacity: 0; transform: translateY(14px); }
@@ -714,6 +716,8 @@ html.js .stage .panel.in { opacity: 1; transform: none; }
 .sess.running { border-left: 2px solid var(--accent); padding-left: calc(0.95rem - 2px); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .sess.running .sess-name { color: var(--fg); }
 .sess.running .sess-phase, .sess.waiting .sess-phase { color: var(--accent); }
+/* a session on the same bus that belongs to another project: listed, never a target */
+.sess.other .sess-name, .sess.other .sess-phase { color: var(--muted); }
 
 /* roster */
 .lanes { padding: 0.35rem 0; }
@@ -776,7 +780,7 @@ html.js .stage .panel.in { opacity: 1; transform: none; }
 
 /* ── project rail + scoped sidebar (the app shell) ───────────────────────── */
 /* lane accents, ported from ../operator/src/renderer/lib/lane-accents.ts */
-:root { --l-operator: #c98bff; --l-code: #7ee787; --l-research: #5ac8fa; --l-review: #ff9f45; --l-design: #ff7ac6; --l-qa: #ffd43b; --ink-blend: 0%; }
+:root { --l-operator: #c98bff; --l-code: #7ee787; --l-research: #5ac8fa; --l-review: #ff9f45; --l-design: #ff7ac6; --l-qa: #ffd43b; --l-infra: #2dd4bf; --ink-blend: 0%; }
 @media (prefers-color-scheme: light) { :root { --ink-blend: 55%; } }
 :root[data-theme='light'] { --ink-blend: 55%; }
 :root[data-theme='dark'] { --ink-blend: 0%; }
@@ -1071,3 +1075,38 @@ html.js .stage .panel.in { opacity: 1; transform: none; }
 .mrow.warn .mval { color: var(--warn); }
 .mrow.none .mval { color: var(--muted); font-weight: 400; }
 .mrow.none .mbar { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 14%, transparent) 0 4px, transparent 4px 8px); }
+
+/* ── orchestration kit (2026-11-28) ─────────────────────────────────────────
+   Pieces added for the roles, routing and reports tiles. All on the --op-*
+   tier through the kit aliases, and all documented in design-system.html. */
+
+/* a lane's settings card: the fields, then the charter it launches with */
+.rolecard { padding: 0.75rem 0.95rem; display: flex; flex-direction: column; gap: 11px; }
+.rc-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 16px; margin: 0; align-items: center; font-family: var(--font-mono); font-size: 11px; }
+.rc-grid dt, .rc-lab { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.rc-grid dd { margin: 0; color: color-mix(in srgb, var(--fg) 85%, transparent); }
+.rc-grid dd.rc-held { color: var(--warn); }
+.rc-charter { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--bg-deep) 45%, transparent); }
+.rc-charter p { margin: 0; }
+
+/* a tool call and its JSON answers. The answer in play turns its whole border
+   accent: these are bordered cards, so no left-border flag. */
+.wire { padding: 0.75rem 0.95rem; display: flex; flex-direction: column; gap: 9px; font-family: var(--font-mono); font-size: 11px; line-height: 1.6; }
+.wcall { color: color-mix(in srgb, var(--fg) 88%, transparent); overflow-wrap: anywhere; }
+.wk { color: var(--accent); }
+.ws { color: color-mix(in srgb, var(--fg) 66%, transparent); }
+.wans { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--bg-deep) 45%, transparent); transition: border-color 0.3s ease; }
+.wans.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.wans pre { margin: 3px 0 0; font: inherit; font-size: 10.5px; white-space: pre-wrap; overflow-wrap: anywhere; color: color-mix(in srgb, var(--fg) 80%, transparent); }
+.wnext { display: block; margin-top: 4px; font-size: 9.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .wans { transition: none; } }
+
+/* what a report carried: content, named, never a path */
+.cart { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; margin-top: 6px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 5px; font-family: var(--font-mono); font-size: 9.5px; color: color-mix(in srgb, var(--fg) 80%, transparent); }
+.cart-k, .cart-m { color: var(--muted); }
+
+/* the landing strip under the board: one finished branch, its check, and the
+   three things you can do with it */
+.land { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; padding: 0.5rem 0.95rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.land-b { color: color-mix(in srgb, var(--fg) 82%, transparent); }
+.land-acts { margin-left: auto; display: flex; gap: 6px; }

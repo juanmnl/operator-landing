@@ -595,13 +595,14 @@
               <span class="panel-flag">2 running</span>
             </figcaption>
             <div class="lanes">
-              <div class="lane running"><span class="lane-name">orchestrator</span><span class="badge b-fable">fable</span><span class="lane-phase">running</span></div>
-              <div class="lane busy"><span class="lane-name">code</span><span class="badge b-opus">opus</span><span class="lane-phase">running</span></div>
-              <div class="lane waiting"><span class="lane-name">design</span><span class="badge b-sonnet">sonnet</span><span class="lane-phase">your turn</span></div>
-              <div class="band">Ready · <b>3</b><span class="rule"></span></div>
-              <div class="lane"><span class="lane-name">research</span><span class="badge b-sonnet">sonnet</span><span class="lane-phase">idle</span></div>
-              <div class="lane"><span class="lane-name">review</span><span class="badge b-opus">opus</span><span class="lane-phase">idle</span></div>
-              <div class="lane"><span class="lane-name">qa</span><span class="badge b-haiku">haiku</span><span class="lane-phase">idle</span></div>
+              <div class="lane running"><span class="lane-name">operator</span><span class="badge b-fable">fable</span><span class="agt-effort">medium</span><span class="lane-phase">running</span></div>
+              <div class="lane busy"><span class="lane-name">code</span><span class="badge b-opus">opus</span><span class="agt-effort">high</span><span class="lane-phase">running</span></div>
+              <div class="lane waiting"><span class="lane-name">design</span><span class="badge b-opus">opus</span><span class="agt-effort">medium</span><span class="lane-phase">your turn</span></div>
+              <div class="band">Ready · <b>4</b><span class="rule"></span></div>
+              <div class="lane"><span class="lane-name">research</span><span class="badge b-sonnet">sonnet</span><span class="agt-effort">high</span><span class="lane-phase">idle</span></div>
+              <div class="lane"><span class="lane-name">review</span><span class="badge b-opus">opus</span><span class="agt-effort">high</span><span class="lane-phase">idle</span></div>
+              <div class="lane"><span class="lane-name">qa</span><span class="badge b-sonnet">sonnet</span><span class="agt-effort">high</span><span class="lane-phase">idle</span></div>
+              <div class="lane"><span class="lane-name">infra</span><span class="badge b-opus">opus</span><span class="agt-effort">high</span><span class="lane-phase">idle</span></div>
             </div>
             <div class="panel-foot"><span class="foot-note">Staff the project once. Each lane pins a model, effort, and permissions; a session launches against it in one click.</span></div>
           </figure>
@@ -638,11 +639,99 @@
             </div>
             <div class="panel-foot"><span class="foot-note">Pick the model per agent: cheap models for grunt work, the pricey one where it pays off.</span></div>
           </figure>
+
+          <!-- lane card: .rolecard · .rc-grid · .rc-charter -->
+          <figure class="panel">
+            <figcaption class="panel-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel-name">lane · <span class="laneink" style="--lane: var(--l-review)">Review</span></span>
+              <span class="panel-flag">role id · review</span>
+            </figcaption>
+            <div class="rolecard">
+              <dl class="rc-grid">
+                <dt>Model</dt><dd><span class="badge b-opus">opus</span></dd>
+                <dt>Effort</dt><dd>high</dd>
+                <dt>Permissions</dt><dd>default</dd>
+                <dt>Checkout</dt><dd>main checkout, no worktree</dd>
+                <dt>Dispatches</dt><dd class="rc-held">held for your approval</dd>
+              </dl>
+              <div class="rc-charter">
+                <span class="rc-lab">Charter</span>
+                <p class="ctext">You run in the main checkout and cannot see a lane's worktree, so review the branch, commit or diff your brief&nbsp;names.</p>
+              </div>
+            </div>
+            <div class="panel-foot"><span class="foot-note">.rolecard: a definition grid, then the charter in the body face. .rc-held is the one warn-coloured value.</span></div>
+          </figure>
+
+          <!-- tool call and answers: .wire · .wcall · .wans(.on) -->
+          <figure class="panel">
+            <figcaption class="panel-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel-name">dispatch · operator → code</span>
+              <span class="panel-flag">send</span>
+            </figcaption>
+            <div class="wire">
+              <div class="wcall"><span class="wk">mcp__operator__dispatch</span>(lane: <span class="ws">"code"</span>, task: <span class="ws">"Fix the tray&nbsp;icon."</span>)</div>
+              <div class="wans on">
+                <span class="cchip ok">live lane</span>
+<pre>{ "outcome": "send", "to": "uds:/tmp/cc-socks/48213.sock" }</pre>
+                <span class="wnext">.wnext: what the caller does&nbsp;next.</span>
+              </div>
+              <div class="wans">
+                <span class="cchip wait">released, mid-turn</span>
+<pre>{ "outcome": "refused", "reason": "Nothing was sent." }</pre>
+              </div>
+            </div>
+            <div class="panel-foot"><span class="foot-note">.wans.on turns its whole border accent. It is a bordered card, so it never takes a left-border flag.</span></div>
+          </figure>
+
+          <!-- reports: .feed with .cart, the artifact chip -->
+          <figure class="panel">
+            <figcaption class="panel-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel-name">reports · operator</span>
+              <span class="panel-flag">1 reported · 1 silent</span>
+            </figcaption>
+            <div class="feed">
+              <div class="dmsg">
+                <div class="chdr"><span class="who laneink" style="--lane: var(--l-design)">Design</span><span class="arrow">→ Operator</span><span class="cts">19:31</span><span class="cchip ok">report · task done</span></div>
+                <div class="ctext">Tray icon fixed in dark&nbsp;mode.</div>
+                <div class="cart"><span class="cart-k">artifacts</span><span>tray-RESULT.md</span><span class="cart-m">as content · 38 lines</span></div>
+              </div>
+              <div class="dmsg">
+                <div class="chdr"><span class="who laneink" style="--lane: var(--l-infra)">Infra</span><span class="cts">20:12</span><span class="cchip dead">no report · closed by the backstop</span></div>
+                <div class="ctext">Went quiet without reporting. Its task reads&nbsp;abandoned.</div>
+              </div>
+            </div>
+            <div class="land">
+              <span class="task-lane">design</span><span class="land-b">operator/tray-dark</span>
+              <span><span class="stat-add">+14</span> <span class="stat-del">−3</span></span><span class="cchip ok">check pass</span>
+              <span class="land-acts"><span class="cbtn pri">Commit</span><span class="cbtn">Merge</span><span class="cbtn">Discard</span></span>
+            </div>
+            <div class="panel-foot"><span class="foot-note">.cart names what a report carried. .land is the strip for one finished branch: check result and the three actions.</span></div>
+          </figure>
+
+          <!-- session bus: .sessions with .sess.other -->
+          <figure class="panel">
+            <figcaption class="panel-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel-name">session bus</span>
+              <span class="panel-flag">2 addressable</span>
+            </figcaption>
+            <div class="sessions">
+              <div class="band">operator-landing-151b<span class="rule"></span></div>
+              <div class="sess running"><span class="sess-name">operator-landing-151b--code</span><span class="sess-phase">running</span></div>
+              <div class="sess"><span class="sess-name">operator-landing-151b--design</span><span class="sess-phase">idle</span></div>
+              <div class="band">Other projects<span class="rule"></span></div>
+              <div class="sess other"><span class="sess-name">mantel-7c2e--code</span><span class="sess-phase">not addressable</span></div>
+            </div>
+            <div class="panel-foot"><span class="foot-note">.sess.other recedes by colour on name and phase, never by group opacity.</span></div>
+          </figure>
         </div>
 
         <div class="ds-note">
-          The landing runs the full set of twelve views: the board, terminal, worktrees, fan-out,
-          plan, conversation, sessions and more. <a href="index.html">See them in context →</a>
+          The landing composes these into seven tiles: roles, routing, the comms log, reports and
+          the board, the session bus with fan-out, agents, and the plan meter. <a href="index.html">See them in context →</a>
         </div>
       </section>
 

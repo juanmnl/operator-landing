@@ -1,8 +1,9 @@
 # Operator, the landing
 
 The site for **Operator**, a macOS app for [Claude Code](https://www.anthropic.com/claude-code):
-you work a project by deciding what its agents do, then tune each lane's model and effort so the
-plan runs close to its limit and never past it. Live at
+you give each agent a role, route work between lanes and sessions, and read what comes back,
+then tune each lane's model and effort so the plan runs close to its limit and never past it.
+Live at
 [juanmnl.com/operator-app](https://juanmnl.com/operator-app/). The app itself is
 [juanmnl/operator](https://github.com/juanmnl/operator), MIT.
 
@@ -12,17 +13,25 @@ Plain HTML, CSS and JS. No framework, no build step, no dependencies.
 
 One framed sheet of cells, with true-scale specimens of the app's own panels doing the arguing:
 
-- **Orchestrating (01 to 03).** The board and the team, the comms log, and one worktree per task
-  with fan-out.
-- **Tuning (04 to 06).** Model and effort per agent, the plan meter (session, week, model cap, and
-  a row that reads "no data" because absent is not zero), and the diff you review before it
-  lands.
-- **Scope.** What Operator does and what it leaves alone.
+- **Orchestrating (01 to 05).**
+  - 01 Roles: the team and one lane card with a real charter excerpt. Authority goes by role id;
+    only the Operator lane commissions work.
+  - 02 Routing: `mcp__operator__dispatch(lane, task)` and its three JSON answers (send,
+    launching, refused).
+  - 03 The comms log: held for approval, pair sending too fast, not delivered, nothing retries.
+  - 04 Results: reports and task status, the board, and a strip for the finished branch (check
+    result, then commit, merge or discard). The diff tile was folded into this one.
+  - 05 Sessions: the session bus with rows from this project and from others that are not
+    addressable, plus fan-out.
+- **Tuning (06 to 07).** Model and effort per agent, and the plan meter (session, week, model
+  cap, and a row that reads "no data" because absent is not zero).
+- **Scope.** What Operator does and what it leaves alone, including the limits on messaging
+  between lanes.
 - **Why it exists.** A living tool, not a product.
 
-Each specimen mirrors a real component in the app, and each one runs its own small state machine
-while on screen (durations tick, the reply streams, the board's card counts). All of it is static
-under `prefers-reduced-motion`.
+Each specimen mirrors a real component in the app, and most run a small state machine while on
+screen (the dispatch answers cycle, lanes change phase, the board's duration ticks). The lane
+card and the reports feed are static. All of it is static under `prefers-reduced-motion`.
 
 ## The wall
 

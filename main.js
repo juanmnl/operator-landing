@@ -60,7 +60,7 @@ function buildTargets() {
       // no index glyph: a section renders as a BAND in the palette, so the index
       // cell stays empty and only its rule carries through, the way the board's
       // column rule does. A number here would also collide with the feature
-      // numbers, which run 01-10 in the same list.
+      // numbers, which run 01-07 in the same list.
       out.push({ id: sec.id, ix: '', name, hint: 'section' })
     }
     // each feature card inside it, numbered by its own tag
@@ -609,31 +609,66 @@ function onVisible(el, start, stop, threshold = 0.35) {
   })
 })()
 
-/* diff — lines draw in each time the panel enters */
+/* routing — the three answers a dispatch can get, one at a time */
 ;(() => {
-  const panel = $('.panel-diff')
+  const panel = $('.panel-route')
   if (!panel) return
-  const diff = $('.diff', panel)
-  $$('.dhunk, .dline', diff).forEach((el, i) => el.style.setProperty('--i', i))
-  onVisible(panel, () => diff.classList.add('play'), () => diff.classList.remove('play'), 0.5)
+  const answers = $$('[data-ans]', panel)
+  const flag = $('[data-rflag]', panel)
+  if (!answers.length || !flag) return
+  let f = 0, t = null
+  const render = () => {
+    answers.forEach((el, i) => el.classList.toggle('on', i === f))
+    flag.textContent = answers[f].dataset.ans
+  }
+  onVisible(panel, () => {
+    f = 0
+    render()
+    t = setInterval(() => {
+      f = (f + 1) % answers.length
+      render()
+    }, 3700)
+  }, () => {
+    clearInterval(t)
+    f = 0
+    render()
+  })
 })()
 
-/* worktrees — the active branch keeps writing */
+/* session bus — this project's lanes change phase; the other projects' rows never do */
 ;(() => {
-  const panel = $('.panel-trees')
+  const panel = $('.panel-bus')
   if (!panel) return
-  const add = $('.wt-active .stat-add', panel)
-  const del = $('.wt-active .stat-del', panel)
-  let a = 142, d = 38, t = null
+  const own = $$('.sess:not(.other)', panel)
+  if (own.length < 3) return
+  // one entry per own row: [running?, label]
+  const FRAMES = [
+    [[1, 'running'], [1, 'running'], [0, 'idle']],
+    [[1, 'running'], [0, 'idle'], [1, 'running']],
+    [[0, 'your turn'], [0, 'idle'], [1, 'running']],
+    [[1, 'running'], [1, 'running'], [1, 'running']],
+  ]
+  let f = 0, t = null
+  const render = () => {
+    own.forEach((row, i) => {
+      const [live, label] = FRAMES[f][i]
+      row.classList.toggle('running', !!live)
+      row.classList.toggle('waiting', label === 'your turn')
+      $('.sess-phase', row).textContent = label
+    })
+  }
   onVisible(panel, () => {
+    f = 0
+    render()
     t = setInterval(() => {
-      if (a > 196) (a = 142), (d = 38)
-      a += 1 + Math.floor(Math.random() * 4)
-      if (Math.random() < 0.35) d += 1
-      add.textContent = '+' + a
-      del.textContent = '−' + d
-    }, 3400)
-  }, () => clearInterval(t))
+      f = (f + 1) % FRAMES.length
+      render()
+    }, 4300)
+  }, () => {
+    clearInterval(t)
+    f = 0
+    render()
+  })
 })()
 
 /* transcript — the streaming line streams, and the status line says what it's doing */
@@ -822,27 +857,6 @@ function onVisible(el, start, stop, threshold = 0.35) {
     clearInterval(t)
     reset()
   })
-})()
-
-/* sessions — phases drift the way they do in the sidebar */
-;(() => {
-  const panel = $('.panel-sessions')
-  if (!panel) return
-  const rows = $$('.sess', panel)
-  const compact = $('.sess-phase', rows[3])
-  const sweep = rows[2]
-  const sweepPhase = $('.sess-phase', sweep)
-  const frames = ['compacting', 'compacting.', 'compacting..', 'compacting…']
-  let f = 0, n = 0, t = null
-  onVisible(panel, () => {
-    t = setInterval(() => {
-      compact.textContent = frames[(f = (f + 1) % frames.length)]
-      if (++n % 11 === 0) {
-        const on = sweep.classList.toggle('running')
-        sweepPhase.textContent = on ? 'running' : 'idle'
-      }
-    }, 800)
-  }, () => clearInterval(t))
 })()
 
 /* the plan meter — the session fill creeps, the way a reading does */
