@@ -50,8 +50,9 @@
     <link
       rel="preload"
       as="image"
-      href="public/hero.jpg"
-      imagesrcset="public/hero-sm.jpg 1100w, public/hero.jpg 1920w"
+      type="image/avif"
+      href="public/hero.avif"
+      imagesrcset="public/hero-sm.avif 1100w, public/hero.avif 1920w"
       imagesizes="100vw"
       fetchpriority="high"
     />
@@ -100,14 +101,19 @@
       <!-- ── masthead ─────────────────────────────────────────────────── -->
       <div class="mast">
         <figure class="mast-plate">
-          <img
-            src="public/hero.jpg"
-            srcset="public/hero-sm.jpg 1100w, public/hero.jpg 1920w"
-            sizes="100vw"
-            alt="A telephone operator connecting calls at a switchboard"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <!-- AVIF is a third of the JPEG's weight (the halftone grain compresses
+               badly); the JPEG stays as the fallback -->
+          <picture>
+            <source type="image/avif" srcset="public/hero-sm.avif 1100w, public/hero.avif 1920w" sizes="100vw" />
+            <img
+              src="public/hero.jpg"
+              srcset="public/hero-sm.jpg 1100w, public/hero.jpg 1920w"
+              sizes="100vw"
+              alt="A telephone operator connecting calls at a switchboard"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
           <figcaption>Generated image</figcaption>
 
           <div class="mast-over">
