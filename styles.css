@@ -503,6 +503,9 @@ a { color: inherit; }
   font-family: var(--mono); font-size: 0.88em; padding: 1px 4px; border-radius: 3px;
   background: color-mix(in srgb, var(--page-fg) 8%, transparent);
 }
+/* a token such as <project-slug>--<role> must not break at its hyphen; table cells keep normal
+   wrapping, where a nowrap code span pushes the Scope table past a 390px viewport */
+.notes code { white-space: nowrap; }
 
 /* ── capability table ───────────────────────────────────────────────────── */
 .wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
